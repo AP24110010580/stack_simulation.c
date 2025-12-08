@@ -2,28 +2,23 @@
 #include <stdlib.h>
 #define MAX 100
 
-// Stack structure
 typedef struct {
     int items[MAX];
     int top;
 } Stack;
 
-// Initialize stack
 void initStack(Stack *s) {
     s->top = -1;
 }
 
-// Check if stack is empty
 int isEmpty(Stack *s) {
     return s->top == -1;
 }
 
-// Check if stack is full
 int isFull(Stack *s) {
     return s->top == MAX - 1;
 }
 
-// Push element onto stack
 void push(Stack *s, int value) {
     if (isFull(s)) {
         printf("Stack Overflow! Cannot push %d\n", value);
@@ -33,7 +28,6 @@ void push(Stack *s, int value) {
     printf("Pushed %d onto stack\n", value);
 }
 
-// Pop element from stack
 int pop(Stack *s) {
     if (isEmpty(s)) {
         printf("Stack Underflow! Cannot pop\n");
@@ -44,7 +38,6 @@ int pop(Stack *s) {
     return value;
 }
 
-// Peek at top element
 int peek(Stack *s) {
     if (isEmpty(s)) {
         printf("Stack is empty\n");
@@ -53,7 +46,6 @@ int peek(Stack *s) {
     return s->items[s->top];
 }
 
-// Display stack elements
 void displayStack(Stack *s) {
     if (isEmpty(s)) {
         printf("Stack is empty\n");
@@ -66,19 +58,15 @@ void displayStack(Stack *s) {
     printf("\n");
 }
 
-// Get stack size
 int getSize(Stack *s) {
     return s->top + 1;
 }
-
-// Main simulation
 int main() {
     Stack stack;
     initStack(&stack);
     
     printf("========== STACK SIMULATION ==========\n\n");
     
-    // Push operations
     printf("--- Push Operations ---\n");
     push(&stack, 10);
     push(&stack, 20);
@@ -88,25 +76,21 @@ int main() {
     displayStack(&stack);
     printf("Stack size: %d\n\n", getSize(&stack));
     
-    // Peek operation
     printf("--- Peek Operation ---\n");
     printf("Top element: %d\n\n", peek(&stack));
     
-    // Pop operations
     printf("--- Pop Operations ---\n");
     pop(&stack);
     pop(&stack);
     displayStack(&stack);
     printf("Stack size: %d\n\n", getSize(&stack));
     
-    // More operations
     printf("--- Additional Operations ---\n");
     push(&stack, 60);
     push(&stack, 70);
     displayStack(&stack);
     printf("Stack size: %d\n\n", getSize(&stack));
     
-    // Pop all elements
     printf("--- Pop All Elements ---\n");
     while (!isEmpty(&stack)) {
         pop(&stack);
